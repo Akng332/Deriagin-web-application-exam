@@ -1,4 +1,3 @@
-@"
 {% extends "base.html" %}
 
 {% block title %}{{ book.title }} - Электронная библиотека{% endblock %}
@@ -7,11 +6,13 @@
 <div class="row">
     <div class="col-md-4">
         {% if book.cover %}
-        <img src="{{ url_for('static', filename='uploads/covers/' + book.cover.filename) }}"
-             class="img-fluid rounded shadow" alt="{{ book.title }}">
+        <img src="{{ url_for('static', filename='images/' + book.cover.filename) }}"
+             class="img-fluid rounded shadow" alt="{{ book.title }}"
+             style="max-height: 500px; width: 100%; object-fit: contain;">
         {% else %}
-        <div class="bg-secondary text-white p-5 text-center rounded">
-            📖 Нет обложки
+        <div class="bg-secondary text-white p-5 text-center rounded" style="min-height: 300px; display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 3rem;">📖</span>
+            <span class="ms-3">Нет обложки</span>
         </div>
         {% endif %}
     </div>
@@ -31,7 +32,7 @@
 
         <div class="mt-4">
             <h5>Описание:</h5>
-            <div class="border p-3 rounded">
+            <div class="border p-3 rounded bg-light">
                 {{ book.description|safe }}
             </div>
         </div>
@@ -83,7 +84,7 @@
     </div>
 </div>
 
-<!-- Модальное окно -->
+<!-- Модальное окно добавления в подборку -->
 <div class="modal fade" id="addToCollectionModal" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -108,7 +109,14 @@
 function deleteBook(bookId, title) {
     if (confirm(`Вы уверены, что хотите удалить книгу "${title}"?`)) {
         fetch(`/book/delete/${bookId}`, {method: 'POST'})
-        .then(() => window.location.href = '/');
+        .then(response => {
+            if (response.ok) {
+                window.location.href = '/';
+            } else {
+                alert('Ошибка при удалении книги');
+            }
+        })
+        .catch(error => alert('Ошибка: ' + error));
     }
 }
 
@@ -125,6 +133,10 @@ document.getElementById('addToCollectionModal').addEventListener('show.bs.modal'
                 option.textContent = collection.name;
                 select.appendChild(option);
             });
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки подборок:', error);
+            alert('Не удалось загрузить подборки');
         });
 });
 
@@ -143,8 +155,10 @@ function addToCollection() {
         } else {
             alert('Ошибка: ' + data.error);
         }
+    })
+    .catch(error => {
+        alert('Ошибка: ' + error);
     });
 }
 </script>
 {% endblock %}
-"@ | Out-File -FilePath app\templates\books\detail.html -Encoding utf8

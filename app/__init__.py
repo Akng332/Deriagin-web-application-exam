@@ -21,7 +21,7 @@ def create_app():
     login_manager.login_message = 'Для выполнения данного действия необходимо пройти процедуру аутентификации'
     login_manager.login_message_category = 'warning'
 
-    # ⭐ ВАЖНО: Добавляем user_loader
+    # Добавляем user_loader
     @login_manager.user_loader
     def load_user(user_id):
         from app.models import User

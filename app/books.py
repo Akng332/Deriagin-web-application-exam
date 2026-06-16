@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, request, abort, current_app
+﻿from flask import Blueprint, render_template, redirect, url_for, flash, request, abort, current_app
 from flask_login import login_required, current_user
 import os
 import hashlib
@@ -105,6 +105,41 @@ def add_book():
     return render_template('books/form.html', book=None, genres=genres, is_edit=False)
 
 
+@books_bp.route('/book/edit/<int:book_id>', methods=['GET', 'POST'])
+@login_required
+def edit_book(book_id):
+    book = Book.query.get_or_404(book_id)
+
+    if current_user.role.name not in ['admin', 'moderator']:
+        flash('У вас недостаточно прав', 'danger')
+        return redirect(url_for('books.detail', book_id=book_id))
+
+    genres = Genre.query.order_by(Genre.name).all()
+    book_genre_ids = [g.id for g in book.genres]
+
+    if request.method == 'POST':
+        book.title = request.form.get('title')
+        book.description = request.form.get('description')
+        book.year = request.form.get('year')
+        book.publisher = request.form.get('publisher')
+        book.author = request.form.get('author')
+        book.pages = request.form.get('pages')
+
+        genre_ids = request.form.getlist('genres')
+        book.genres = [Genre.query.get(int(gid)) for gid in genre_ids]
+
+        try:
+            db.session.commit()
+            flash('Книга успешно обновлена', 'success')
+            return redirect(url_for('books.detail', book_id=book.id))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Ошибка: {str(e)}', 'danger')
+
+    return render_template('books/form.html', book=book, genres=genres,
+                           book_genre_ids=book_genre_ids, is_edit=True)
+
+
 @books_bp.route('/book/delete/<int:book_id>', methods=['POST'])
 @login_required
 def delete_book(book_id):
@@ -113,7 +148,54 @@ def delete_book(book_id):
         return redirect(url_for('books.index'))
 
     book = Book.query.get_or_404(book_id)
+
+    # УДАЛЯЕМ ФАЙЛ ОБЛОЖКИ ИЗ ФАЙЛОВОЙ СИСТЕМЫ
+    if book.cover:
+        filepath = os.path.join(current_app.config['UPLOAD_FOLDER'], book.cover.filename)
+        if os.path.exists(filepath):
+            try:
+                os.remove(filepath)
+                print(f"🗑 Удалён файл обложки: {filepath}")
+            except Exception as e:
+                print(f"⚠️ Ошибка при удалении файла: {e}")
+
+    # Удаляем книгу (каскадно удалятся связанные записи)
     db.session.delete(book)
     db.session.commit()
     flash('Книга успешно удалена', 'success')
     return redirect(url_for('books.index'))
+
+
+@books_bp.route('/book/<int:book_id>/review', methods=['GET', 'POST'])
+@login_required
+def add_review(book_id):
+    book = Book.query.get_or_404(book_id)
+
+    if current_user.role.name not in ['user', 'moderator', 'admin']:
+        flash('У вас недостаточно прав', 'danger')
+        return redirect(url_for('books.detail', book_id=book_id))
+
+    existing_review = Review.query.filter_by(book_id=book_id, user_id=current_user.id).first()
+    if existing_review:
+        flash('Вы уже оставили рецензию на эту книгу', 'warning')
+        return redirect(url_for('books.detail', book_id=book_id))
+
+    if request.method == 'POST':
+        rating = request.form.get('rating', type=int)
+        text = request.form.get('text')
+
+        from app.utils import sanitize_html
+        text = sanitize_html(text)
+
+        review = Review(book_id=book_id, user_id=current_user.id, rating=rating, text=text)
+
+        try:
+            db.session.add(review)
+            db.session.commit()
+            flash('Рецензия успешно добавлена', 'success')
+            return redirect(url_for('books.detail', book_id=book_id))
+        except Exception as e:
+            db.session.rollback()
+            flash(f'Ошибка: {str(e)}', 'danger')
+
+    return render_template('books/review_form.html', book=book)

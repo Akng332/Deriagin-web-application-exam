@@ -1,36 +1,518 @@
+/* ===== ОБЩИЕ СТИЛИ ===== */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --light-bg: #f8f9fa;
+    --dark-bg: #2c3e50;
+    --text-color: #333;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background-color: #f0f2f5;
+    padding-top: 70px;
+}
+
+/* ===== ЛОГОТИП ===== */
 .logo {
     max-width: 175px;
+    height: auto;
 }
 
+/* ===== ПРОФИЛЬ ===== */
 .profile {
     max-width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    transition: var(--transition);
 }
 
-.background-preview {
-    border: 3px dashed grey;
-    flex-grow: 1;
+.profile:hover {
+    transform: scale(1.1);
+    border-color: var(--secondary-color);
 }
 
-.title-area {
-    background-color: black;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    color: white;
+/* ===== НАВИГАЦИЯ ===== */
+.navbar {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--dark-bg), #34495e) !important;
+}
+
+.navbar-brand {
+    font-weight: 700;
     font-size: 1.5rem;
-    min-height: calc(75vh);
+    letter-spacing: 0.5px;
 }
 
-.courses-list .row:hover {
-    cursor: pointer;
-    border: 1px solid black !important;
+.navbar-brand:hover {
+    transform: scale(1.05);
+    transition: var(--transition);
 }
 
-.course-logo {
-    min-width: 170px;
+.nav-link {
+    font-weight: 500;
+    transition: var(--transition);
+    border-radius: 8px;
+    padding: 8px 16px !important;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+/* ===== КАРТОЧКИ КНИГ ===== */
+.book-card {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    background: white;
+    height: 100%;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.book-card .card-img-top {
+    height: 300px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.book-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.book-card .card-body {
+    padding: 1.25rem;
+}
+
+.book-card .card-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.book-card .card-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.book-card .card-footer {
+    background: transparent;
+    border-top: 1px solid #eee;
+    padding: 0.75rem 1.25rem;
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+    padding: 8px 20px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2980b9, #1a6da0);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color), #219a52);
+    border: none;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--accent-color), #c0392b);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning-color), #e67e22);
+    border: none;
+    color: white;
+}
+
+.btn-warning:hover {
+    color: white;
+}
+
+/* ===== ЗВЁЗДЫ РЕЙТИНГА ===== */
+.rating-stars {
+    color: #f39c12;
+    font-size: 1.2rem;
+}
+
+.rating-value {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+/* ===== БЭЙДЖИ ЖАНРОВ ===== */
+.genre-badge {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-block;
+    margin: 2px 4px 2px 0;
+    transition: var(--transition);
+}
+
+.genre-badge:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+}
+
+/* ===== ОБЛОЖКА КНИГИ (ДЕТАЛЬНАЯ) ===== */
+.book-cover-detail {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-hover);
+    max-height: 500px;
     width: 100%;
-    height: 170px;
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+    object-fit: contain;
+    background: white;
+    padding: 10px;
+}
+
+.book-cover-placeholder {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #bdc3c7, #95a5a6);
+    border-radius: var(--border-radius);
+    color: white;
+    font-size: 4rem;
+}
+
+/* ===== РЕЦЕНЗИИ ===== */
+.review-card {
+    border-left: 4px solid var(--secondary-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.review-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.review-author {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.review-rating {
+    color: var(--warning-color);
+    font-weight: 700;
+}
+
+.review-date {
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* ===== ПАГИНАЦИЯ ===== */
+.pagination {
+    margin-top: 2rem;
+}
+
+.pagination .page-link {
+    border-radius: 8px;
+    margin: 0 4px;
+    color: var(--primary-color);
+    border: none;
+    padding: 8px 16px;
+    transition: var(--transition);
+}
+
+.pagination .page-link:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    color: white;
+    border: none;
+}
+
+/* ===== КАРТОЧКИ ПОДБОРОК ===== */
+.collection-card {
+    border: none;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+    background: white;
+    cursor: pointer;
+}
+
+.collection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.collection-card .card-body {
+    padding: 1.5rem;
+}
+
+.collection-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* ===== ФОРМЫ ===== */
+.form-control {
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    transition: var(--transition);
+    padding: 10px 15px;
+}
+
+.form-control:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* ===== FLASH СООБЩЕНИЯ ===== */
+.alert {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 15px 20px;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d4edda, #b7ebc5);
+    color: #155724;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    color: #856404;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #d1ecf1, #b8e2e8);
+    color: #0c5460;
+}
+
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
+.modal-content {
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: var(--shadow-hover);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary-color), #34495e);
+    color: white;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+    background: linear-gradient(135deg, var(--dark-bg), #34495e) !important;
+    color: white !important;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #5dade2;
+    text-decoration: underline;
+}
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .book-card .card-img-top {
+        height: 200px;
+    }
+
+    .book-cover-detail {
+        max-height: 300px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 6px 14px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .book-card .card-img-top {
+        height: 180px;
+    }
+
+    .book-cover-detail {
+        max-height: 250px;
+    }
+}
+
+/* ===== СКРОЛЛ БАР ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #2980b9, #1a6da0);
+}
+
+/* ===== ОПИСАНИЕ КНИГИ (MARKDOWN) ===== */
+.book-description {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid #e0e0e0;
+}
+
+.book-description h1,
+.book-description h2,
+.book-description h3 {
+    color: var(--primary-color);
+}
+
+.book-description ul,
+.book-description ol {
+    padding-left: 20px;
+}
+
+.book-description code {
+    background: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.book-description pre {
+    background: #f4f4f4;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+/* ===== СТАТУСЫ ===== */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rejected {
+    background: #f8d7da;
+    color: #721c24;
 }

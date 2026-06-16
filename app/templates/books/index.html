@@ -11,11 +11,12 @@
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card h-100">
                 {% if book.cover %}
-                <img src="{{ url_for('static', filename='uploads/covers/' + book.cover.filename) }}"
-                     class="card-img-top" alt="{{ book.title }}" style="height: 250px; object-fit: cover;">
+                <img src="{{ url_for('static', filename='images/' + book.cover.filename) }}"
+                     class="card-img-top" alt="{{ book.title }}"
+                     style="height: 300px; object-fit: cover;">
                 {% else %}
-                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 250px;">
-                    <span class="text-white">Нет обложки</span>
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
+                    <span class="text-white">📖 Нет обложки</span>
                 </div>
                 {% endif %}
 
@@ -23,33 +24,27 @@
                     <h5 class="card-title">{{ book.title }}</h5>
                     <p class="card-text">
                         <strong>{{ book.author }}</strong> ({{ book.year }})<br>
-                        <small class="text-muted">Жанры:
+                        <small class="text-muted">
+                            Жанры:
                             {% for genre in book.genres %}
                                 {{ genre.name }}{% if not loop.last %}, {% endif %}
                             {% else %}
                                 Не указаны
                             {% endfor %}
                         </small><br>
-                        <span class="rating-stars">⭐ {{ "%.1f"|format(book.avg_rating) }}</span>
+                        <span>⭐ {{ "%.1f"|format(book.avg_rating) }}</span>
                         <small>({{ book.reviews_count }} рецензий)</small>
                     </p>
                 </div>
 
                 <div class="card-footer bg-transparent">
-                    <div class="btn-group w-100">
+                    <div class="d-flex gap-2">
                         <a href="{{ url_for('books.detail', book_id=book.id) }}"
-                           class="btn btn-outline-primary">📖 Просмотр</a>
+                           class="btn btn-primary flex-grow-1">📖 Просмотр</a>
 
-                        {% if current_user.is_authenticated %}
-                            {% if current_user.role.name in ['admin', 'moderator'] %}
-                            <a href="{{ url_for('books.edit_book', book_id=book.id) }}"
-                               class="btn btn-outline-warning">✏️ Ред.</a>
-                            {% endif %}
-
-                            {% if current_user.role.name == 'admin' %}
-                            <button class="btn btn-outline-danger"
-                                    onclick="deleteBook({{ book.id }}, '{{ book.title }}')">🗑️ Удалить</button>
-                            {% endif %}
+                        {% if current_user.is_authenticated and current_user.role.name == 'admin' %}
+                        <button class="btn btn-danger"
+                                onclick="deleteBook({{ book.id }}, '{{ book.title }}')">🗑</button>
                         {% endif %}
                     </div>
                 </div>
@@ -58,7 +53,6 @@
         {% endfor %}
     </div>
 
-    <!-- Пагинация -->
     {% include 'pagination.html' %}
 
 {% else %}
@@ -75,8 +69,15 @@
 <script>
 function deleteBook(bookId, title) {
     if (confirm(`Вы уверены, что хотите удалить книгу "${title}"?`)) {
-        fetch(`/books/book/delete/${bookId}`, {method: 'POST'})
-        .then(() => location.reload());
+        fetch('/book/delete/' + bookId, {method: 'POST'})
+        .then(response => {
+            if (response.ok) {
+                location.reload();
+            } else {
+                alert('Ошибка при удалении');
+            }
+        })
+        .catch(error => alert('Ошибка: ' + error));
     }
 }
 </script>
